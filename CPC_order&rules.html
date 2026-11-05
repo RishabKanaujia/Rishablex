@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>25 Important Applications Under CPC | Rishab LEX</title>
+<meta name="description" content="A practical, stage-wise guide to the 25 most important applications under the Code of Civil Procedure, 1908 — with real scenarios and examples for law students and lawyers." />
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<!-- Fonts: Lora for headings (legal/classic feel), Inter for body (clean readability) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================================
+   TABLE OF CONTENTS
+   1.  Root Variables & Resets
+   2.  Typography
+   3.  Hero / Header
+   4.  Toolbar (Search, Sort, Expand/Collapse)
+   5.  Stage Filter Chips
+   6.  Results Counter
+   7.  Application Cards
+   8.  Stage Accent + Badge Colors
+   9.  Accordion (Scenario & Example)
+   10. Card Footer Actions (Copy / Permalink)
+   11. Empty State
+   12. Legal Note
+   13. Back-To-Top Button
+   14. Toast Notification
+   15. Accessibility & Motion
+   16. Print Styles
+   ===================================================================== */
+
+/* ---------- 1. ROOT VARIABLES & RESETS ---------- */
+#cpc-applications {
+  --cpc-navy: #101c2c;
+  --cpc-gold: #b8922f;
+  --cpc-gold-soft: #f8f3e6;
+  --cpc-border: rgba(16, 28, 44, .10);
+  --cpc-muted: #56616d;
+
+  --stage-interim:   #b8792f;
+  --stage-pleadings: #2f6fb8;
+  --stage-trial:     #1f8f82;
+  --stage-disposal:  #3f8f4f;
+  --stage-appeal:    #8a3fb8;
+  --stage-other:     #5a6675;
+
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #28313c;
+  scroll-margin-top: 20px;
+}
+
+/* ---------- 2. TYPOGRAPHY ---------- */
+#cpc-applications h1,
+#cpc-applications h2,
+#cpc-applications h3,
+#cpc-applications .cpc-serif {
+  font-family: 'Lora', Georgia, serif;
+}
+
+/* ---------- 3. HERO / HEADER ---------- */
+#cpc-applications .cpc-eyebrow {
+  background: var(--cpc-gold-soft);
+  color: var(--cpc-navy);
+  letter-spacing: .06em;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+#cpc-applications .cpc-chip-static {
+  background: #fff;
+  border: 1px solid var(--cpc-border);
+  color: var(--cpc-navy);
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+/* ---------- 4. TOOLBAR ---------- */
+#cpc-applications .cpc-toolbar {
+  /* position: sticky; */
+  top: 0;
+  z-index: 20;
+  background: #fff;
+  border: 1px solid var(--cpc-border);
+  border-radius: 1rem;
+  box-shadow: 0 1px 0 rgba(16,28,44,.02);
+  transition: box-shadow .2s ease;
+}
+
+#cpc-applications .cpc-toolbar.is-stuck {
+  box-shadow: 0 10px 24px -14px rgba(16,28,44,.35);
+}
+
+#cpc-applications .cpc-search-wrap {
+  position: relative;
+}
+
+#cpc-applications .cpc-search-wrap .bi-search {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #98a2ad;
+}
+
+#cpc-applications #cpcSearch {
+  padding-left: 2.6rem;
+  padding-right: 2.6rem;
+}
+
+#cpc-applications .cpc-clear-btn {
+  position: absolute;
+  right: .5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #98a2ad;
+  padding: .35rem .5rem;
+  display: none;
+}
+
+#cpc-applications .cpc-clear-btn.show { display: inline-block; }
+#cpc-applications .cpc-clear-btn:hover { color: var(--cpc-navy); }
+
+/* ---------- 5. STAGE FILTER CHIPS ---------- */
+#cpc-applications .cpc-filters {
+  overflow-x: auto;
+  flex-wrap: nowrap !important;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+#cpc-applications .cpc-filters::-webkit-scrollbar { display: none; }
+
+#cpc-applications .cpc-filter-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+#cpc-applications .cpc-filter-btn .cpc-filter-count {
+  background: rgba(255,255,255,.25);
+  border-radius: 999px;
+  font-size: .7rem;
+  padding: .05rem .4rem;
+}
+
+#cpc-applications .btn-outline-secondary .cpc-filter-count {
+  background: var(--cpc-gold-soft);
+  color: var(--cpc-navy);
+}
+
+/* ---------- 6. RESULTS COUNTER / SORT ---------- */
+#cpc-applications .cpc-meta-row {
+  font-size: .85rem;
+  color: var(--cpc-muted);
+}
+
+#cpc-applications .cpc-sort-select {
+  width: auto;
+  font-size: .85rem;
+}
+
+/* ---------- 7. APPLICATION CARDS ---------- */
+#cpc-applications .cpc-card {
+  background: #fff;
+  border: 1px solid var(--cpc-border);
+  border-left: 4px solid var(--cpc-border);
+  border-radius: 1rem;
+  height: 100%;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+
+#cpc-applications .cpc-card:hover {
+  box-shadow: 0 12px 28px -18px rgba(16,28,44,.35);
+  transform: translateY(-2px);
+}
+
+#cpc-applications .cpc-card.cpc-flash {
+  animation: cpcFlash 1.6s ease;
+}
+
+@keyframes cpcFlash {
+  0%   { box-shadow: 0 0 0 4px rgba(184,146,47,.55); }
+  100% { box-shadow: 0 0 0 0 rgba(184,146,47,0); }
+}
+
+#cpc-applications .cpc-number {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--cpc-gold-soft);
+  color: var(--cpc-navy);
+  font-weight: 700;
+  font-family: 'Lora', serif;
+}
+
+/* ---------- 8. STAGE ACCENT + BADGE COLORS ---------- */
+#cpc-applications .cpc-card[data-stage="interim"]   { border-left-color: var(--stage-interim); }
+#cpc-applications .cpc-card[data-stage="pleadings"] { border-left-color: var(--stage-pleadings); }
+#cpc-applications .cpc-card[data-stage="trial"]     { border-left-color: var(--stage-trial); }
+#cpc-applications .cpc-card[data-stage="disposal"]  { border-left-color: var(--stage-disposal); }
+#cpc-applications .cpc-card[data-stage="appeal"]    { border-left-color: var(--stage-appeal); }
+#cpc-applications .cpc-card[data-stage="other"]     { border-left-color: var(--stage-other); }
+
+#cpc-applications .cpc-provision {
+  color: #735a18;
+  background: var(--cpc-gold-soft);
+  border: 1px solid #eee2bf;
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+#cpc-applications .cpc-stage-badge {
+  font-size: .74rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}
+
+#cpc-applications .cpc-detail-label {
+  color: var(--cpc-navy);
+  font-size: .82rem;
+  font-weight: 700;
+  margin-bottom: .3rem;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+
+#cpc-applications .cpc-detail {
+  font-size: .93rem;
+  color: var(--cpc-muted);
+  line-height: 1.7;
+}
+
+#cpc-applications mark.cpc-mark {
+  background: #fff2b8;
+  color: inherit;
+  padding: 0 .1rem;
+  border-radius: 3px;
+}
+
+/* ---------- 9. ACCORDION ---------- */
+#cpc-applications .cpc-toggle {
+  color: var(--cpc-navy);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .92rem;
+}
+
+#cpc-applications .accordion-button::after {
+  filter: sepia(60%) saturate(300%) hue-rotate(5deg);
+}
+
+#cpc-applications .accordion-button:not(.collapsed) {
+  background: transparent;
+  box-shadow: none;
+  color: var(--cpc-navy);
+}
+
+/* ---------- 10. CARD FOOTER ACTIONS ---------- */
+#cpc-applications .cpc-card-actions {
+  border-top: 1px dashed var(--cpc-border);
+  margin-top: 1rem;
+  padding-top: .75rem;
+}
+
+#cpc-applications .cpc-action-btn {
+  font-size: .78rem;
+  color: var(--cpc-muted);
+  background: transparent;
+  border: 1px solid var(--cpc-border);
+  border-radius: 999px;
+  padding: .3rem .7rem;
+}
+
+#cpc-applications .cpc-action-btn:hover {
+  color: var(--cpc-navy);
+  border-color: var(--cpc-gold);
+  background: var(--cpc-gold-soft);
+}
+
+/* ---------- 11. EMPTY STATE ---------- */
+#cpc-applications .cpc-empty i { color: #c7ceda; }
+
+/* ---------- 12. LEGAL NOTE ---------- */
+#cpc-applications .cpc-note {
+  background: #f0ece2;
+  color: #303b48;
+}
+
+/* ---------- 13. BACK TO TOP BUTTON ---------- */
+#cpcBackToTop {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: #101c2c;
+  color: #fff;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px -10px rgba(16,28,44,.6);
+  z-index: 40;
+  transition: opacity .2s ease, transform .2s ease;
+}
+#cpcBackToTop.show { display: inline-flex; }
+#cpcBackToTop:hover { transform: translateY(-3px); }
+
+/* ---------- 14. TOAST NOTIFICATION ---------- */
+#cpcToast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  background: #101c2c;
+  color: #fff;
+  padding: .6rem 1.1rem;
+  border-radius: .6rem;
+  font-size: .85rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+  z-index: 50;
+}
+#cpcToast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- 15. ACCESSIBILITY & MOTION ---------- */
+#cpc-applications .cpc-toggle:focus-visible,
+#cpc-applications button:focus-visible,
+#cpc-applications input:focus-visible,
+#cpc-applications select:focus-visible,
+#cpcBackToTop:focus-visible {
+  outline: 3px solid var(--cpc-gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cpc-applications .cpc-card,
+  #cpcBackToTop,
+  #cpcToast { transition: none; animation: none; }
+}
+
+/* ---------- 16. PRINT STYLES ---------- */
+@media print {
+  .cpc-toolbar, #cpcBackToTop, #cpcToast, .cpc-card-actions { display: none !important; }
+  #cpc-applications .cpc-card { break-inside: avoid; box-shadow: none; }
+  .accordion-collapse { display: block !important; height: auto !important; }
+}
+</style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+   <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-warning" href="index.html"><i class="bi bi-balance-scale"></i> Rishab-LEX</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <!-- <li class="nav-item">
+              <a class="nav-link" href="bareact.html">Bare Acts</a>
+            </li> -->
+          <li class="nav-item">
+            <a class="nav-link" href="judgment/judgment.html">Judgments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="article/article.html">Articles</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="vadodara-court.html">Vadodara-Court</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<!-- Skip link for keyboard / screen-reader users -->
+<a class="visually-hidden-focusable position-absolute top-0 start-0 bg-dark text-white p-2" href="#cpc-applications">
+  Skip to main content
+</a>
+
+<!-- =====================================================================
+     RISHAB-LEX | CPC APPLICATIONS GUIDE
+     ===================================================================== -->
+<section id="cpc-applications" class="py-5 bg-light" aria-labelledby="cpcHeading">
+  <div class="container">
+
+    <!-- ============ HEADER ============ -->
+    <header class="text-center mb-4">
+      <span class="badge rounded-pill cpc-eyebrow px-3 py-2 mb-3">
+        CIVIL PROCEDURE CODE
+      </span>
+      <h1 id="cpcHeading" class="display-6 fw-bold mb-3" style="color:#101c2c">
+        25 Important Applications Under CPC
+      </h1>
+      <p class="text-secondary mx-auto" style="max-width:720px">
+        When is an application used, at what stage is it filed, and how does
+        it work in practice? Understand civil procedure through simple
+        scenarios and examples.
+      </p>
+      <div class="d-flex justify-content-center flex-wrap gap-2 mt-4">
+        <span class="badge rounded-pill cpc-chip-static p-2">25 Applications</span>
+        <span class="badge rounded-pill cpc-chip-static p-2">Practical Scenarios</span>
+        <span class="badge rounded-pill cpc-chip-static p-2">Stage-wise Guide</span>
+      </div>
+    </header>
+
+    <!-- ============ TOOLBAR: SEARCH + FILTERS + SORT ============ -->
+    <div class="cpc-toolbar p-3 p-md-4 mb-4" id="cpcToolbar">
+
+      <!-- Search -->
+      <label for="cpcSearch" class="form-label fw-semibold">Find an application</label>
+      <div class="cpc-search-wrap mb-3">
+        <i class="bi bi-search"></i>
+        <input type="search" id="cpcSearch"
+               class="form-control form-control-lg rounded-3"
+               placeholder="Search by name, CPC provision, or situation..."
+               aria-label="Search CPC applications">
+        <button type="button" class="cpc-clear-btn" id="cpcClearSearch" aria-label="Clear search">
+          <i class="bi bi-x-circle-fill"></i>
+        </button>
+      </div>
+
+      <!-- Stage Filters -->
+      <div class="d-flex flex-nowrap gap-2 cpc-filters pb-1" id="cpcFilters" role="group" aria-label="Filter by stage">
+        <button class="btn btn-sm btn-dark rounded-pill cpc-filter-btn active"
+                data-stage="all" aria-pressed="true">
+          All <span class="cpc-filter-count" data-count-for="all">25</span>
+        </button>
+        <button class="btn btn-sm btn-outline-secondary rounded-pill cpc-filter-btn" data-stage="interim" aria-pressed="false">
+          <i class="bi bi-lightning-charge-fill"></i> Interim Relief <span class="cpc-filter-count" data-count-for="interim"></span>
+        </button>
+        <button class="btn btn-sm btn-outline-secondary rounded-pill cpc-filter-btn" data-stage="pleadings" aria-pressed="false">
+          <i class="bi bi-file-earmark-text-fill"></i> Pleadings & Parties <span class="cpc-filter-count" data-count-for="pleadings"></span>
+        </button>
+        <button class="btn btn-sm btn-outline-secondary rounded-pill cpc-filter-btn" data-stage="trial" aria-pressed="false">
+          <i class="bi bi-search"></i> Trial & Evidence <span class="cpc-filter-count" data-count-for="trial"></span>
+        </button>
+        <button class="btn btn-sm btn-outline-secondary rounded-pill cpc-filter-btn" data-stage="disposal" aria-pressed="false">
+          <i class="bi bi-flag-fill"></i> Suit Disposal <span class="cpc-filter-count" data-count-for="disposal"></span>
+        </button>
+        <button class="btn btn-sm btn-outline-secondary rounded-pill cpc-filter-btn" data-stage="appeal" aria-pressed="false">
+          <i class="bi bi-arrow-up-right-circle-fill"></i> Appeal & Execution <span class="cpc-filter-count" data-count-for="appeal"></span>
+        </button>
+        <button class="btn btn-sm btn-outline-secondary rounded-pill cpc-filter-btn" data-stage="other" aria-pressed="false">
+          <i class="bi bi-folder2-fill"></i> Other Applications <span class="cpc-filter-count" data-count-for="other"></span>
+        </button>
+      </div>
+
+      <!-- Meta row: count, sort, expand/collapse -->
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 cpc-meta-row mt-3">
+        <span id="cpcCount" aria-live="polite">Showing 25 applications</span>
+
+        <div class="d-flex align-items-center gap-2">
+          <label for="cpcSort" class="mb-0 small">Sort:</label>
+          <select id="cpcSort" class="form-select form-select-sm cpc-sort-select">
+            <option value="number">By Number</option>
+            <option value="alpha">A–Z</option>
+            <option value="stage">By Stage</option>
+          </select>
+
+          <button class="btn btn-sm btn-outline-dark rounded-pill" id="cpcExpandAll">
+            <i class="bi bi-arrows-expand"></i> Expand All
+          </button>
+          <button class="btn btn-sm btn-outline-dark rounded-pill d-none" id="cpcCollapseAll">
+            <i class="bi bi-arrows-collapse"></i> Collapse All
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ APPLICATIONS LIST (JS-GENERATED) ============ -->
+    <div class="row g-3" id="cpcList" aria-live="polite"></div>
+
+    <!-- ============ EMPTY STATE ============ -->
+    <div id="cpcEmpty" class="text-center py-5 d-none cpc-empty">
+      <i class="bi bi-search fs-1"></i>
+      <h5 class="mt-3">No matching application found</h5>
+      <p class="text-secondary">Try a different name, provision, or stage.</p>
+      <button class="btn btn-outline-dark btn-sm rounded-pill" id="cpcResetFilters">
+        Reset search & filters
+      </button>
+    </div>
+
+    <!-- ============ LEGAL ACCURACY NOTE ============ -->
+    <div class="alert rounded-4 border-0 mt-5 mb-3 cpc-note">
+      <h6 class="fw-bold">
+        <i class="bi bi-info-circle me-2"></i>Important Legal Note
+      </h6>
+      <p class="small mb-2">
+        This guide is for educational purposes. The availability of an
+        application depends on the facts, applicable CPC provisions,
+        amendments, court rules, limitation requirements and judicial
+        discretion. The examples are illustrative, not a guarantee of relief.
+      </p>
+      <a href="https://www.indiacode.nic.in/indiacode/handle/123456789/2191?view_type=browse"
+         target="_blank" rel="noopener noreferrer"
+         class="small fw-semibold text-decoration-none">
+        Refer to the Code of Civil Procedure, 1908 on India Code
+        <i class="bi bi-box-arrow-up-right ms-1"></i>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- Back to top -->
+<button id="cpcBackToTop" aria-label="Back to top">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- Toast notification (for copy actions) -->
+<div id="cpcToast" role="status" aria-live="polite"></div>
+
+ <!-- Footer -->
+  <footer class="bg-dark text-light pt-5 pb-3 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <!-- About -->
+        <div class="col-lg-4 col-md-6">
+          <h5 class="fw-bold text-warning">
+            <i class="bi bi-balance-scale"></i> Rishab-LEX
+          </h5>
+
+          <p class="small text-light-emphasis">
+            A practical legal resource platform built to help law students,
+            interns, advocates and court visitors through simplified legal
+            resources, court utilities and region-specific information.
+          </p>
+
+          <small class="text-secondary">
+            © 2025 Rishab-LEX. All Rights Reserved.
+          </small>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-lg-3 col-md-6">
+          <h6 class="fw-bold text-warning">Quick Links</h6>
+
+          <ul class="list-unstyled small">
+            <li class="mb-2">
+              <a href="index.html" class="text-light text-decoration-none">Home</a>
+            </li>
+
+            <li class="mb-2">
+              <a href="about.html" class="text-light text-decoration-none">About</a>
+            </li>
+
+            <li class="mb-2">
+              <a href="article/article.html" class="text-light text-decoration-none">Articles</a>
+            </li>
+
+            <li class="mb-2">
+              <a href="judgment/judgment.html" class="text-light text-decoration-none">Judgments</a>
+            </li>
+            <a href="contact.html" class="text-light text-decoration-none">Contact</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Resources -->
+        <div class="col-lg-3 col-md-6">
+          <h6 class="fw-bold text-warning">Resources</h6>
+
+          <ul class="list-unstyled small">
+            <li class="mb-2">
+              <a href="vadodara-court.html" class="text-light text-decoration-none">
+                Vadodara Court Directory
+              </a>
+            </li>
+
+            <li class="mb-2">
+              <a href="court-fee-calculator.html" class="text-light text-decoration-none">
+                Court Fee Calculator
+              </a>
+            </li>
+
+            <li class="mb-2">
+              <a href="/NGO.html" class="text-light text-decoration-none">
+                NGOs in Vadodara
+              </a>
+            </li>
+
+            <li>
+              <a href="/index.html#glossary" class="text-light text-decoration-none">
+                Legal Glossary
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Connect -->
+        <div class="col-lg-2 col-md-6">
+          <h6 class="fw-bold text-warning">Connect</h6>
+
+          <div class="d-flex gap-3 fs-4">
+            <a href="https://www.instagram.com/lawgically_incorrect" target="_blank" class="text-light">
+              <i class="bi bi-instagram"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/rishab910" target="_blank" class="text-light">
+              <i class="bi bi-linkedin"></i>
+            </a>
+
+            <a href="https://github.com/RishabKanaujia" target="_blank" class="text-light">
+              <i class="bi bi-github"></i>
+            </a>
+          </div>
+
+          <p class="small text-secondary mt-3 mb-0">
+            Feedback and suggestions are always welcome.
+          </p>
+        </div>
+      </div>
+
+      <hr class="border-secondary my-4" />
+
+      <div class="d-md-flex justify-content-between align-items-center small">
+        <div class="text-secondary">
+          Built with ❤️ to make legal information more accessible and
+          practical.
+        </div>
+
+        <div class="mt-2 mt-md-0">
+          <a href="privacy_policy.html" class="text-decoration-none text-light me-3">
+            Privacy Policy
+          </a>
+
+          <a href="privacy_policy.html" class="text-decoration-none text-light">
+            Disclaimer
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<!-- Bootstrap JS Bundle (includes Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* =========================================================================
+   RISHAB-LEX | CPC APPLICATIONS GUIDE — APPLICATION LOGIC
+   =========================================================================
+   Structure of this file:
+     1. Data            -> the 25 CPC applications
+     2. Stage Config    -> labels, icons, colors per stage
+     3. DOM References  -> cached elements
+     4. State           -> current search / filter / sort values
+     5. Utilities       -> escapeHTML, debounce, highlight
+     6. Render          -> builds and injects HTML
+     7. Event Handlers  -> search, filter, sort, copy, permalink, scroll
+     8. Init            -> wires everything together on load
+   ========================================================================= */
+(() => {
+  'use strict';
+
+  /* ======================================================================
+     1. DATA — 25 CPC Applications
+     ====================================================================== */
+  const CPC_APPLICATIONS = [
+    {
+      n: 1, title: "Temporary Injunction",
+      provision: "Order XXXIX Rules 1 & 2", stage: "interim",
+      when: "When temporary protection is needed to prevent specified harm to property or rights while the suit is pending.",
+      scenario: "A neighbour starts constructing a wall that may block a disputed right of way.",
+      example: "The affected party asks the court to restrain further construction until the dispute is decided. The court considers the legal tests for interim relief; an injunction is not automatic."
+    },
+    {
+      n: 2, title: "Ex Parte Ad-Interim Injunction",
+      provision: "Order XXXIX Rules 1–3", stage: "interim",
+      when: "In urgent cases where giving prior notice could defeat the purpose of the injunction, subject to the court's requirements.",
+      scenario: "A business partner appears ready to remove disputed stock before a hearing can take place.",
+      example: "The applicant seeks urgent temporary restraint without first hearing the other side. The court must consider the facts and comply with the applicable safeguards for an ex parte injunction."
+    },
+    {
+      n: 3, title: "Appointment of Receiver",
+      provision: "Order XL Rule 1", stage: "interim",
+      when: "When appointment of a receiver is just and convenient to preserve or manage property in dispute.",
+      scenario: "Two brothers dispute ownership of a rented building, and its management and rental income are at risk.",
+      example: "A party asks the court to appoint a receiver to manage the property or collect rent under the court's directions. Appointment depends on the circumstances."
+    },
+    {
+      n: 4, title: "Arrest Before Judgment",
+      provision: "Order XXXVIII Rule 1", stage: "interim",
+      when: "In exceptional circumstances covered by the rule, where the court has reason to believe the defendant may abscond or leave its jurisdiction with the required intent to obstruct or delay execution.",
+      scenario: "During a money suit, evidence suggests the defendant is about to leave the jurisdiction to frustrate a possible decree.",
+      example: "The plaintiff applies for relief under Order XXXVIII Rule 1 and must establish the relevant grounds. A debt or planned trip alone does not justify arrest."
+    },
+    {
+      n: 5, title: "Attachment Before Judgment",
+      provision: "Order XXXVIII Rule 5", stage: "interim",
+      when: "When the court is satisfied that the defendant intends to obstruct or delay execution of a possible decree by disposing of or removing property in the circumstances specified by the rule.",
+      scenario: "A defendant facing a recovery suit begins transferring assets in circumstances suggesting an attempt to defeat execution.",
+      example: "The plaintiff asks the court to require security or consider attachment as provided by the rule. Attachment is not automatic merely because a sale is proposed."
+    },
+    {
+      n: 6, title: "Stay of Suit",
+      provision: "Section 10", stage: "other",
+      when: "When the statutory conditions for staying the trial of a subsequently instituted suit are satisfied because of a previously instituted suit involving the same matter directly and substantially in issue.",
+      scenario: "Two suits between the relevant parties concern the same matter, and the earlier suit is pending before a competent court.",
+      example: "A party applies for a stay of the later suit under Section 10. The court checks the statutory requirements; merely having similar facts is not enough."
+    },
+    {
+      n: 7, title: "Transfer of Suit or Proceedings",
+      provision: "Section 24", stage: "other",
+      when: "When transfer or withdrawal of a suit, appeal or proceeding is sought from a competent court under the powers in Section 24.",
+      scenario: "A party seeks transfer of a pending civil suit because of relevant practical or legal circumstances.",
+      example: "An application is made to the competent District Court or High Court, as applicable. Transfer is decided on the circumstances and judicial discretion, not simply on a party's preference."
+    },
+    {
+      n: 8, title: "Amendment of Pleadings",
+      provision: "Order VI Rule 17", stage: "pleadings",
+      when: "When a party seeks to amend pleadings to determine the real questions in controversy, subject to the rule and its proviso.",
+      scenario: "A property plaint contains an incorrect plot number that needs correction.",
+      example: "The plaintiff applies to amend the plaint. If trial has commenced, the due-diligence requirement in the proviso must also be addressed."
+    },
+    {
+      n: 9, title: "Rejection of Plaint",
+      provision: "Order VII Rule 11", stage: "pleadings",
+      when: "When the plaint attracts one of the specified grounds, such as failure to disclose a cause of action or a bar apparent from the plaint.",
+      scenario: "The plaint itself shows that the claim is barred by limitation.",
+      example: "The defendant asks the court to reject the plaint under Rule 11(d). The court examines the plaint and the applicable legal principles; a limitation defence requiring evidence may need a different approach."
+    },
+    {
+      n: 10, title: "Return of Plaint",
+      provision: "Order VII Rule 10", stage: "pleadings",
+      when: "When the plaint must be presented to the court in which the suit should have been instituted.",
+      scenario: "A plaint is presented before a court that lacks territorial or other relevant jurisdiction to try it.",
+      example: "The court may return the plaint for presentation to the proper court, following the procedure in the rule. This differs from rejection of a plaint under Rule 11."
+    },
+    {
+      n: 11, title: "Addition or Impleadment of Parties",
+      provision: "Order I Rule 10(2)", stage: "pleadings",
+      when: "When the court considers that a person has been improperly joined or should be added because their presence is necessary for effective and complete adjudication.",
+      scenario: "In a shop possession dispute, another person claims an interest that may be relevant to deciding the controversy.",
+      example: "A party applies to add that person to the suit. The court decides whether their presence is necessary or proper; adding someone does not automatically make every order binding on them."
+    },
+    {
+      n: 12, title: "Production of Documents",
+      provision: "Order XI Rule 14", stage: "trial",
+      when: "When a party seeks a court order for production of documents in another party's possession or power, subject to the applicable procedure.",
+      scenario: "An insurer may hold an inspection report relevant to a property-damage dispute.",
+      example: "A party asks the court to order production of the identified document. The court considers its relevance and the procedural requirements."
+    },
+    {
+      n: 13, title: "Discovery and Interrogatories",
+      provision: "Order XI Rules 1 & 2", stage: "trial",
+      when: "To seek disclosure or written answers to relevant questions under the applicable discovery procedure.",
+      scenario: "A business dispute requires clarification of records about sales made using a disputed logo.",
+      example: "A party seeks discovery or permission to deliver interrogatories. Scope, permission and procedure depend on the applicable CPC provisions and any special procedure, including rules for commercial disputes."
+    },
+    {
+      n: 14, title: "Framing of Issues",
+      provision: "Order XIV Rule 1", stage: "trial",
+      when: "When the court identifies material propositions of fact or law affirmed by one party and denied by the other.",
+      scenario: "A tenant says rent was paid; the landlord denies receiving it.",
+      example: "The court frames an issue on the disputed payment, helping determine what needs to be proved. Issues are ordinarily framed by the court as part of case management, not simply granted as a standalone remedy."
+    },
+    {
+      n: 15, title: "Commission for Local Investigation",
+      provision: "Order XXVI Rule 9", stage: "trial",
+      when: "When a local investigation is considered requisite or proper to elucidate a matter in dispute.",
+      scenario: "Neighbours dispute the boundary or physical features of adjoining land.",
+      example: "A party requests appointment of a commissioner for local investigation. The court decides whether it is appropriate; the commission is not a substitute for the court's adjudication of title."
+    },
+    {
+      n: 16, title: "Withdrawal with Liberty to File Afresh",
+      provision: "Order XXIII Rule 1(3)", stage: "disposal",
+      when: "When the court is satisfied that the suit must fail because of a formal defect or that sufficient grounds exist to permit a fresh suit on the subject matter.",
+      scenario: "A plaintiff discovers a formal defect that may prevent the current suit from succeeding.",
+      example: "The plaintiff seeks permission to withdraw with liberty to institute a fresh suit. Such permission is discretionary and is not automatic merely because the existing case is weak."
+    },
+    {
+      n: 17, title: "Recording of Compromise",
+      provision: "Order XXIII Rule 3", stage: "disposal",
+      when: "When a lawful compromise or adjustment of the suit is reached and the court is satisfied that the requirements of Rule 3 are met.",
+      scenario: "Parties to a property suit agree on a division and want the dispute resolved on agreed terms.",
+      example: "The parties place the lawful compromise before the court. If satisfied, the court records it and passes an appropriate decree in accordance with the rule."
+    },
+    {
+      n: 18, title: "Security for Costs",
+      provision: "Order XXV Rule 1", stage: "other",
+      when: "When the court considers an order for security for costs appropriate under Order XXV and the applicable conditions.",
+      scenario: "A defendant has a genuine concern about recovering costs if the plaintiff cannot pay them.",
+      example: "The defendant applies for security for costs. The decision depends on the governing provision and circumstances; a plaintiff's nationality alone does not automatically justify the order."
+    },
+    {
+      n: 19, title: "Restoration of Suit Dismissed for Default",
+      provision: "Order IX Rule 9", stage: "disposal",
+      when: "When a suit has been dismissed under Order IX Rule 8 and the plaintiff seeks restoration by satisfying the applicable requirements.",
+      scenario: "The plaintiff misses a hearing due to a medical emergency and the suit is dismissed for non-appearance.",
+      example: "The plaintiff applies to set aside the dismissal and explains sufficient cause for non-appearance. Supporting records may be relevant, but restoration is decided by the court."
+    },
+    {
+      n: 20, title: "Additional Evidence in Appeal",
+      provision: "Order XLI Rule 27", stage: "appeal",
+      when: "When additional evidence is sought in appeal and one of the limited grounds in Rule 27 is satisfied.",
+      scenario: "During an appeal, a party discovers an important document that was not produced at trial.",
+      example: "The appellant seeks permission to produce the document and explains the applicable ground. Additional evidence is not allowed merely to fill gaps in the original case."
+    },
+    {
+      n: 21, title: "Stay of Execution Pending Appeal",
+      provision: "Order XLI Rule 5", stage: "appeal",
+      when: "When a party seeks a stay of execution of a decree pending appeal and satisfies the applicable conditions.",
+      scenario: "A decree directs delivery of property, and the judgment-debtor has filed an appeal.",
+      example: "The appellant applies for a stay and addresses the relevant requirements, including substantial loss, promptness and security where applicable. Filing an appeal alone does not automatically stay execution."
+    },
+    {
+      n: 22, title: "Claim or Objection to Attachment",
+      provision: "Order XXI Rule 58", stage: "appeal",
+      when: "When a claim or objection is raised that property attached in execution is not liable to such attachment.",
+      scenario: "A third party says the property attached to satisfy a judgment-debtor's liability belongs to them.",
+      example: "The claimant files an objection under Rule 58 and establishes the relevant interest. The executing court adjudicates the claim according to the rule."
+    },
+    {
+      n: 23, title: "Extension of Time Fixed by Court",
+      provision: "Section 148", stage: "other",
+      when: "When the court fixed a period for an act prescribed or allowed by the CPC and an extension is sought under Section 148, subject to applicable limits and law.",
+      scenario: "A party cannot complete an act within the period fixed by the court and seeks additional time.",
+      example: "The party applies for an extension and explains the circumstances. Section 148 is subject to its statutory limits and does not override every other time limit."
+    },
+    {
+      n: 24, title: "Review of Judgment",
+      provision: "Order XLVII Rule 1", stage: "appeal",
+      when: "When one of the limited grounds for review exists, such as qualifying new evidence, an error apparent on the face of the record, or another sufficient reason recognised by law.",
+      scenario: "A party identifies an apparent error in a judgment or qualifying evidence that could not be produced earlier despite due diligence.",
+      example: "The party seeks review before the competent court. Review is not a rehearing of the entire case simply because a party disagrees with the decision."
+    },
+    {
+      n: 25, title: "Correction of Clerical or Arithmetical Error",
+      provision: "Section 152", stage: "other",
+      when: "When a clerical or arithmetical mistake or an accidental slip or omission in a judgment, decree or order requires correction.",
+      scenario: "A decree contains a typing or calculation error that does not reflect the court's intended decision.",
+      example: "A party requests correction under Section 152. This provision is for accidental errors, not for changing the substance of the court's adjudication."
+    }
+  ];
+
+  /* ======================================================================
+     2. STAGE CONFIG — label, icon, order (single source of truth)
+     ====================================================================== */
+  const STAGE_CONFIG = {
+    interim:   { label: "Interim Relief",       icon: "bi-lightning-charge-fill",        order: 1 },
+    pleadings: { label: "Pleadings & Parties",  icon: "bi-file-earmark-text-fill",       order: 2 },
+    trial:     { label: "Trial & Evidence",     icon: "bi-search",                       order: 3 },
+    disposal:  { label: "Suit Disposal",        icon: "bi-flag-fill",                    order: 4 },
+    appeal:    { label: "Appeal & Execution",   icon: "bi-arrow-up-right-circle-fill",   order: 5 },
+    other:     { label: "Other Applications",   icon: "bi-folder2-fill",                 order: 6 }
+  };
+
+  /* ======================================================================
+     3. DOM REFERENCES
+     ====================================================================== */
+  const dom = {
+    list:          document.getElementById("cpcList"),
+    search:        document.getElementById("cpcSearch"),
+    clearSearch:   document.getElementById("cpcClearSearch"),
+    count:         document.getElementById("cpcCount"),
+    empty:         document.getElementById("cpcEmpty"),
+    resetBtn:      document.getElementById("cpcResetFilters"),
+    filters:       document.getElementById("cpcFilters"),
+    sort:          document.getElementById("cpcSort"),
+    expandAllBtn:  document.getElementById("cpcExpandAll"),
+    collapseAllBtn:document.getElementById("cpcCollapseAll"),
+    toolbar:       document.getElementById("cpcToolbar"),
+    backToTop:     document.getElementById("cpcBackToTop"),
+    toast:         document.getElementById("cpcToast")
+  };
+
+  /* ======================================================================
+     4. STATE
+     ====================================================================== */
+  const state = {
+    searchTerm: "",
+    activeStage: "all",
+    sortBy: "number"
+  };
+
+  /* ======================================================================
+     5. UTILITIES
+     ====================================================================== */
+
+  /** Escape HTML special characters to prevent markup injection. */
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+  }
+
+  /** Escape HTML, then wrap any match of `term` in a <mark> tag. */
+  function highlight(rawText, term) {
+    const safe = escapeHTML(rawText);
+    if (!term) return safe;
+    const escapedTerm = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regex = new RegExp(`(${escapedTerm})`, "ig");
+    return safe.replace(regex, '<mark class="cpc-mark">$1</mark>');
+  }
+
+  /** Delay execution of `fn` until `delay` ms after the last call. */
+  function debounce(fn, delay = 200) {
+    let timer;
+    return (...args) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn(...args), delay);
+    };
+  }
+
+  /** Show a small toast message for `duration` ms. */
+  function showToast(message, duration = 1800) {
+    dom.toast.textContent = message;
+    dom.toast.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => dom.toast.classList.remove("show"), duration);
+  }
+
+  /** Copy text to clipboard, with a toast confirmation. */
+  async function copyToClipboard(text, successMessage) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(successMessage);
+    } catch {
+      showToast("Could not copy. Please copy manually.");
+    }
+  }
+
+  /* ======================================================================
+     6. RENDER
+     ====================================================================== */
+
+  /** Apply search + stage filter, then sort, and return matching items. */
+  function getVisibleApplications() {
+    const term = state.searchTerm.trim().toLowerCase();
+
+    let visible = CPC_APPLICATIONS.filter(item => {
+      const stageLabel = STAGE_CONFIG[item.stage].label;
+      const haystack = [item.title, item.provision, stageLabel, item.when, item.scenario, item.example]
+        .join(" ").toLowerCase();
+
+      const matchesStage = state.activeStage === "all" || item.stage === state.activeStage;
+      const matchesSearch = haystack.includes(term);
+      return matchesStage && matchesSearch;
+    });
+
+    if (state.sortBy === "alpha") {
+      visible = [...visible].sort((a, b) => a.title.localeCompare(b.title));
+    } else if (state.sortBy === "stage") {
+      visible = [...visible].sort((a, b) => STAGE_CONFIG[a.stage].order - STAGE_CONFIG[b.stage].order || a.n - b.n);
+    } else {
+      visible = [...visible].sort((a, b) => a.n - b.n);
+    }
+
+    return visible;
+  }
+
+  /** Build the HTML markup for a single application card. */
+  function buildCardHTML(item) {
+    const stage = STAGE_CONFIG[item.stage];
+    const term = state.searchTerm.trim();
+    const cardId = `app-${item.n}`;
+
+    return `
+      <div class="col-12 col-xl-6">
+        <article class="cpc-card p-3 p-md-4" id="${cardId}" data-stage="${item.stage}" tabindex="-1">
+
+          <div class="d-flex align-items-start gap-3">
+            <div class="cpc-number">${item.n}</div>
+            <div class="flex-grow-1 min-w-0">
+              <h3 class="h5 fw-bold mb-2 cpc-serif" style="color:#101c2c">
+                ${highlight(item.title, term)}
+              </h3>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="badge rounded-pill cpc-provision">
+                  ${escapeHTML(item.provision)}
+                </span>
+                <span class="cpc-stage-badge" style="color:var(--stage-${item.stage})">
+                  <i class="bi ${stage.icon}"></i> ${stage.label}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <div class="cpc-detail-label">When is it used?</div>
+            <p class="cpc-detail mb-0">${highlight(item.when, term)}</p>
+          </div>
+
+          <div class="accordion accordion-flush mt-2" id="cpc-accordion-${item.n}">
+            <div class="accordion-item border-top">
+              <h4 class="accordion-header">
+                <button class="accordion-button collapsed px-0 py-3 cpc-toggle"
+                        type="button" data-bs-toggle="collapse"
+                        data-bs-target="#cpc-detail-${item.n}"
+                        aria-expanded="false" aria-controls="cpc-detail-${item.n}">
+                  Scenario & practical example
+                </button>
+              </h4>
+              <div id="cpc-detail-${item.n}" class="accordion-collapse collapse"
+                   data-bs-parent="#cpc-accordion-${item.n}">
+                <div class="accordion-body px-0 pt-1 pb-0">
+                  <div class="cpc-detail-label">Scenario</div>
+                  <p class="cpc-detail mb-3">${highlight(item.scenario, term)}</p>
+                  <div class="cpc-detail-label">Example</div>
+                  <p class="cpc-detail mb-0">${highlight(item.example, term)}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cpc-card-actions d-flex flex-wrap gap-2">
+            <button class="cpc-action-btn cpc-copy-btn" data-n="${item.n}">
+              <i class="bi bi-clipboard"></i> Copy citation
+            </button>
+            <button class="cpc-action-btn cpc-link-btn" data-n="${item.n}">
+              <i class="bi bi-link-45deg"></i> Copy link
+            </button>
+          </div>
+
+        </article>
+      </div>
+    `;
+  }
+
+  /** Re-render the list based on current state (search/filter/sort). */
+  function renderList() {
+    const visible = getVisibleApplications();
+
+    dom.list.innerHTML = visible.map(buildCardHTML).join("");
+    dom.count.textContent = `Showing ${visible.length} of ${CPC_APPLICATIONS.length} applications`;
+    dom.empty.classList.toggle("d-none", visible.length !== 0);
+
+    // Reset expand/collapse toggle state since new elements were created
+    dom.expandAllBtn.classList.remove("d-none");
+    dom.collapseAllBtn.classList.add("d-none");
+  }
+
+  /** Populate the "X" count badge on each stage filter chip. */
+  function renderFilterCounts() {
+    const counts = { all: CPC_APPLICATIONS.length };
+    Object.keys(STAGE_CONFIG).forEach(stage => {
+      counts[stage] = CPC_APPLICATIONS.filter(item => item.stage === stage).length;
+    });
+
+    document.querySelectorAll("[data-count-for]").forEach(el => {
+      el.textContent = counts[el.dataset.countFor] ?? "";
+    });
+  }
+
+  /* ======================================================================
+     7. EVENT HANDLERS
+     ====================================================================== */
+
+  // --- Search input ---
+  dom.search.addEventListener("input", debounce(() => {
+    state.searchTerm = dom.search.value;
+    dom.clearSearch.classList.toggle("show", state.searchTerm.length > 0);
+    renderList();
+  }, 180));
+
+  dom.clearSearch.addEventListener("click", () => {
+    dom.search.value = "";
+    state.searchTerm = "";
+    dom.clearSearch.classList.remove("show");
+    dom.search.focus();
+    renderList();
+  });
+
+  // --- Stage filter chips ---
+  dom.filters.addEventListener("click", event => {
+    const button = event.target.closest("button[data-stage]");
+    if (!button) return;
+
+    state.activeStage = button.dataset.stage;
+
+    dom.filters.querySelectorAll("button").forEach(btn => {
+      const selected = btn === button;
+      btn.classList.toggle("btn-dark", selected);
+      btn.classList.toggle("btn-outline-secondary", !selected);
+      btn.classList.toggle("active", selected);
+      btn.setAttribute("aria-pressed", String(selected));
+    });
+
+    renderList();
+  });
+
+  // --- Sort dropdown ---
+  dom.sort.addEventListener("change", () => {
+    state.sortBy = dom.sort.value;
+    renderList();
+  });
+
+  // --- Reset button (empty state) ---
+  dom.resetBtn.addEventListener("click", () => {
+    dom.search.value = "";
+    state.searchTerm = "";
+    state.activeStage = "all";
+    dom.filters.querySelector('[data-stage="all"]').click();
+    renderList();
+  });
+
+  // --- Expand All / Collapse All ---
+  dom.expandAllBtn.addEventListener("click", () => {
+    document.querySelectorAll('#cpcList .accordion-collapse').forEach(el => {
+      bootstrap.Collapse.getOrCreateInstance(el, { toggle: false }).show();
+    });
+    dom.expandAllBtn.classList.add("d-none");
+    dom.collapseAllBtn.classList.remove("d-none");
+  });
+
+  dom.collapseAllBtn.addEventListener("click", () => {
+    document.querySelectorAll('#cpcList .accordion-collapse').forEach(el => {
+      bootstrap.Collapse.getOrCreateInstance(el, { toggle: false }).hide();
+    });
+    dom.collapseAllBtn.classList.add("d-none");
+    dom.expandAllBtn.classList.remove("d-none");
+  });
+
+  // --- Copy citation / permalink (event delegation on the list) ---
+  dom.list.addEventListener("click", event => {
+    const copyBtn = event.target.closest(".cpc-copy-btn");
+    const linkBtn = event.target.closest(".cpc-link-btn");
+
+    if (copyBtn) {
+      const item = CPC_APPLICATIONS.find(a => a.n === Number(copyBtn.dataset.n));
+      copyToClipboard(
+        `${item.title} — ${item.provision}, Code of Civil Procedure, 1908`,
+        "Citation copied to clipboard"
+      );
+    }
+
+    if (linkBtn) {
+      const n = linkBtn.dataset.n;
+      const url = `${location.origin}${location.pathname}#app-${n}`;
+      history.replaceState(null, "", `#app-${n}`);
+      copyToClipboard(url, "Link copied to clipboard");
+    }
+  });
+
+  // --- Deep link: open & scroll to an application on load / hash change ---
+  function focusApplicationFromHash() {
+    const id = location.hash.replace("#", "");
+    if (!id) return;
+    const card = document.getElementById(id);
+    if (!card) return;
+
+    const n = id.split("-")[1];
+    const collapseEl = document.getElementById(`cpc-detail-${n}`);
+    if (collapseEl) bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.classList.add("cpc-flash");
+    card.focus({ preventScroll: true });
+    setTimeout(() => card.classList.remove("cpc-flash"), 1600);
+  }
+
+  window.addEventListener("hashchange", focusApplicationFromHash);
+
+  // --- Sticky toolbar shadow on scroll ---
+  function handleToolbarShadow() {
+    const stuck = dom.toolbar.getBoundingClientRect().top <= 0;
+    dom.toolbar.classList.toggle("is-stuck", stuck);
+  }
+
+  // --- Back-to-top button visibility ---
+  function handleBackToTopVisibility() {
+    dom.backToTop.classList.toggle("show", window.scrollY > 500);
+  }
+
+  window.addEventListener("scroll", () => {
+    handleToolbarShadow();
+    handleBackToTopVisibility();
+  });
+
+  dom.backToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* ======================================================================
+     8. INIT
+     ====================================================================== */
+  function init() {
+    renderFilterCounts();
+    renderList();
+
+    // If the page was opened with a hash like #app-9, jump to it.
+    if (location.hash) {
+      setTimeout(focusApplicationFromHash, 150);
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

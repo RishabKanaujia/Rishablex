@@ -1,6 +1,6 @@
 <img src="banner.png" width="100%">
 # ⚖️ Rishab-LEX
-<p align="center">
+<p align ="center">
   <img src="https://readme-typing-svg.herokuapp.com?font=Poppins&size=28&duration=3000&center=true&vCenter=true&width=900&lines=Welcome+to+Rishab-LEX;Simplifying+Law+Through+Technology;Court+Resources+for+Everyone">
 </p>
 ### Simplifying Law Through Technology
