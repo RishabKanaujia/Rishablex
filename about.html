@@ -1,352 +1,690 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About Me - Rishab's Legal Portfolio</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-  </head>
 
-  <body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
-      <div class="container">
-        <a class="navbar-brand fw-bold text-warning" href="index.html"
-          ><i class="bi bi-balance-scale"></i> Rishab-LEX</a
-        >
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item">
-              <a class="nav-link active" href="index.html">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="about.html">About</a>
-            </li>
-            <!-- <li class="nav-item">
-              <a class="nav-link" href="bareact.html">Bare Acts</a>
-            </li> -->
-            <li class="nav-item">
-              <a class="nav-link" href="judgment/judgment.html">Judgments</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="article/article.html">Articles</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="vadodara-court.html">Vadodara-Court</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="contact.html">Contact</a>
-            </li>
-          </ul>
-        </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me - Rishab's Legal Portfolio</title>
+  <meta name="description"
+    content="Rishab Kanaujia, LL.B. student at MSU Baroda. Litigation and data-protection compliance experience, and builder of court tools for Vadodara." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+   <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #212529;
+      --soft: #5c6670;
+      --amber: #ffc107;
+      --line: #dfe3e8;
+      --paper: #f8f9fa;
+      --ok: #1a7f4b;
+    }
+
+    body {
+      color: var(--ink);
+    }
+
+    h1,
+    h2,
+    h3.serif,
+    .serif {
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.1;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2rem);
+    }
+
+    .hero p.lead {
+      max-width: 34em;
+      color: var(--soft);
+    }
+
+    .photo {
+      width: 240px;
+      height: 300px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 1rem;
+      border: 1px solid var(--line);
+      box-shadow: 10px 10px 0 var(--amber);
+    }
+
+    .sec {
+      padding: 3.5rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .sec>.container>h2 {
+      margin-bottom: 1.5rem;
+    }
+
+    .tl {
+      position: relative;
+      margin: 0;
+      padding: 0 0 0 1.75rem;
+      list-style: none;
+      border-left: 3px solid var(--amber);
+    }
+
+    .tl>li {
+      position: relative;
+      padding-bottom: 2.25rem;
+    }
+
+    .tl>li:last-child {
+      padding-bottom: 0;
+    }
+
+    .tl>li::before {
+      content: "";
+      position: absolute;
+      left: calc(-1.75rem - 9px);
+      top: 0.45rem;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 3px solid var(--paper);
+    }
+
+    .when {
+      color: var(--soft);
+      font-size: 0.9rem;
+    }
+
+    .tl ul {
+      padding-left: 1.1rem;
+      max-width: 44em;
+    }
+
+    .tl li li {
+      margin-bottom: 0.4rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 0.1rem 0.65rem;
+      margin: 0 0.3rem 0.3rem 0;
+    }
+
+    .tool {
+      display: block;
+      height: 100%;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--line);
+      border-radius: 0.6rem;
+      background: #fff;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .tool:hover {
+      border-color: var(--ink);
+    }
+
+    .tool strong {
+      display: block;
+    }
+
+    .tool span {
+      color: var(--soft);
+      font-size: 0.9rem;
+    }
+
+    .cert {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--ink);
+      border-radius: 0.5rem;
+      padding: 1rem 1.1rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .cert[data-g="comp"] {
+      border-left-color: var(--amber);
+    }
+
+    .cert[data-g="learn"] {
+      border-left-color: var(--ok);
+    }
+
+    .cert .kind {
+      font-size: 0.8rem;
+      color: var(--soft);
+    }
+
+    .cert h3 {
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .cert .by {
+      font-size: 0.9rem;
+    }
+
+    .cert .d {
+      font-size: 0.85rem;
+      color: var(--soft);
+    }
+
+    .cert .acts {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .chips .btn {
+      border-radius: 999px;
+    }
+
+    .chips .btn.on {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .facts dt {
+      font-weight: 600;
+    }
+
+    .facts dd {
+      color: var(--soft);
+      margin-bottom: 0.9rem;
+    }
+
+    #viewer {
+      width: 100%;
+      height: 75vh;
+      border: 0;
+    }
+
+    #viewerImg {
+      max-width: 100%;
+    }
+
+    :focus-visible {
+      outline: 3px solid #0d6efd;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-warning" href="index.html"><i class="bi bi-balance-scale"></i>
+        Rishab-LEX</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="judgment/judgment.html">Judgments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="article/article.html">Articles</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="vadodara-court.html">Vadodara-Court</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
       </div>
-    </nav>
+    </div>
+  </nav>
 
-    <!-- About Section -->
-    <section class="py-5 bg-light">
+  <main>
+    <section class="hero bg-light py-5">
       <div class="container">
-        <div class="row align-items-center">
-          <!-- Left Side: Image -->
-          <div class="col-md-4 text-center mb-4 mb-md-0">
-            <img
-              src="/img/photo2.jpg"
-              alt="Rishab Profile"
-              class="img-fluid rounded-circle shadow"
-              style="
-                width: 220px;
-                height: 220px;
-                object-fit: cover;
-                object-position: center top;
-              "
-            />
+        <div class="row align-items-center g-5">
+          <div class="col-md-4 text-center">
+            <img class="photo" src="img/rishab.jpeg" alt="Portrait of Rishab Kanaujia" />
           </div>
-          <!-- Right Side: Content -->
           <div class="col-md-8">
-            <h2 class="fw-bold">About Me</h2>
-            <p class="lead text-muted">
-              Hi, I’m <strong>Rishab Kanaujia</strong> — a law student at <br>
-              <strong>The Maharaja Sayajirao University of Baroda</strong>
+            <h1>Rishab Kanaujia</h1>
+            <p class="lead mt-3">
+              I'm a law student at MSU Baroda. I came into law from IT, and I
+              still catch myself treating legal work like a system: where does
+              it slow down, what gets done by hand every single time, what
+              could be a tool. I'm most drawn to the point where cyber crime
+              and digital forensics meet litigation in court. This site is
+              where I put the tools that worked.
             </p>
-            <p>
-              Law became a natural area of interest as I began exploring how
-              legal rules shape society and influence everyday life. My exposure
-              to technology further enhanced my ability to analyze information,
-              think critically, and present complex ideas in a structured
-              manner.
+            <p class="mb-4">
+              I'm interested in cyber crime, digital evidence and data
+              protection, and in how these laws work in practice.
             </p>
-            <p>
-              As I progressed in my legal journey, I had the opportunity to
-              observe the law beyond textbooks—through courtrooms, legal
-              practice, and interactions with people seeking solutions to
-              real-world problems. These experiences reinforced an important
-              realization: law is not merely a collection of statutes and
-              precedents, but a living system that continuously evolves
-              alongside society and human relationships.
-            </p>
-            <p>
-              Every experience, whether in academic study, legal research,
-              internships, or practical exposure, has contributed to a deeper
-              understanding of how legal principles operate in practice. At the
-              same time, the legal profession remains a field of constant
-              learning, where every case, courtroom, and conversation offers a
-              new perspective.
-            </p>
-            <p>
-              This platform is a practical legal-tech space focused on 
-              building simple digital tools for everyday legal needs. 
-              It addresses the small but often overlooked problems faced by 
-              junior advocates, law interns, litigants, and legal professionals—helping 
-              make access to legal information, court processes, and useful legal 
-              utilities faster, simpler, and more accessible.
-
-            </p>
-            <p class="fst-italic">
-              “The life of the law has not been logic; it has been experience.”
-            </p>
-            <a href="contact.html" class="btn btn-dark rounded-pill px-4 mt-2">
-              Connect With Me
-            </a>
+            <a href="#experience" class="btn btn-dark rounded-pill px-4 me-2">My work</a>
+            <a href="contact.html" class="btn btn-outline-dark rounded-pill px-4">Contact me</a>
           </div>
         </div>
       </div>
     </section>
 
-
-    <!-- Support / Donation Section -->
-     
-    <!-- <section class="py-5">
+    <section class="sec" id="experience">
       <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-10">
-            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
-              <div class="row g-0 align-items-stretch">
- 
-                
-                <div class="col-md-4 bg-dark text-center p-4 d-flex flex-column align-items-center justify-content-center">
-                  <img
-                    src="QR.jpeg"
-                    alt="UPI QR code to support Rishab-LEX"
-                    class="img-fluid rounded-3 bg-white p-2"
-                    style="width: 200px; height: 200px; object-fit: contain;"
-                  />
-                  <span class="badge bg-warning text-dark mt-3">
-                    Scan with any UPI app
-                  </span>
-                </div>
- 
-                
-                <div class="col-md-8 p-4 p-md-5">
-                  <p class="text-uppercase small fw-bold text-secondary mb-2" style="letter-spacing: 1px;">
-                    Support &amp; Donations
-                  </p>
- 
-                  <h2 class="fw-bold">Support This Project</h2>
- 
-                  <p class="text-muted">
-                    Rishab-LEX is built and maintained on my own time —
-                    one utility, one resource, one update at a time. If
-                    something here has saved you a search, a trip to
-                    court, or a bit of confusion, a small contribution
-                    helps me keep it free for everyone and keep building
-                    the kind of practical tools advocates, interns and
-                    students actually need — court directories, seating
-                    plans, calculators and more.
-                  </p>
- 
-                  <div class="d-flex flex-wrap align-items-center gap-2 mt-4 mb-2">
-                    <span class="text-muted small">UPI ID:</span>
-                    <span
-                      id="upiId"
-                      class="badge bg-light text-dark border fw-normal fs-6 px-3 py-2"
-                    >
-                      6351166095@upi
-                    </span>
-                    <button
-                      type="button"
-                      id="copyUpiBtn"
-                      class="btn btn-sm btn-outline-dark rounded-pill px-3"
-                      onclick="copyUpiId()"
-                    >
-                      <i class="bi bi-clipboard"></i> Copy
-                    </button>
-                  </div>
- 
-                  <p class="small text-muted mb-0">
-                    Purely optional, and genuinely appreciated — Rishab-LEX
-                    will always stay free to use.
-                  </p>
-                </div>
- 
-              </div>
+        <h2>Experience</h2>
+        <ol class="tl">
+          <li>
+            <h3 class="h5 mb-0">Legal Intern, Corporate</h3>
+            <div>
+              C3iHub, IIT Kanpur (Cybersecurity &amp; Cyber-Physical Systems)
             </div>
-          </div>
-        </div>
-      </div>
-    </section> -->
-
-   <!-- Footer -->
-    <footer class="bg-dark text-light pt-5 pb-3 mt-5">
-      <div class="container">
-        <div class="row g-4">
-          <!-- About -->
-          <div class="col-lg-4 col-md-6">
-            <h5 class="fw-bold text-warning">
-              <i class="bi bi-balance-scale"></i> Rishab-LEX
-            </h5>
-
-            <p class="small text-light-emphasis">
-              A practical legal resource platform built to help law students,
-              interns, advocates and court visitors through simplified legal
-              resources, court utilities and region-specific information.
-            </p>
-
-            <small class="text-secondary">
-              © 2025 Rishab-LEX. All Rights Reserved.
-            </small>
-          </div>
-
-          <!-- Quick Links -->
-          <div class="col-lg-3 col-md-6">
-            <h6 class="fw-bold text-warning">Quick Links</h6>
-
-            <ul class="list-unstyled small">
-              <li class="mb-2">
-                <a href="index.html" class="text-light text-decoration-none"
-                  >Home</a
-                >
-              </li>
-
-              <li class="mb-2">
-                <a href="about.html" class="text-light text-decoration-none"
-                  >About</a
-                >
-              </li>
-
-              <li class="mb-2">
-                <a href="article/article.html" class="text-light text-decoration-none"
-                  >Articles</a
-                >
-              </li>
-
-              <li class="mb-2">
-                <a href="judgment/judgment.html" class="text-light text-decoration-none"
-                  >Judgments</a
-                >
-              </li>
-                <a href="contact.html" class="text-light text-decoration-none"
-                  >Contact</a
-                >
-              </li>
-            </ul>
-          </div>
-
-          <!-- Resources -->
-          <div class="col-lg-3 col-md-6">
-            <h6 class="fw-bold text-warning">Resources</h6>
-
-            <ul class="list-unstyled small">
-              <li class="mb-2">
-                <a
-                  href="vadodara-court.html"
-                  class="text-light text-decoration-none"
-                >
-                  Vadodara Court Directory
-                </a>
-              </li>
-
-              <li class="mb-2">
-                <a
-                  href="court-fee-calculator.html"
-                  class="text-light text-decoration-none"
-                >
-                  Court Fee Calculator
-                </a>
-              </li>
-
-              <li class="mb-2">
-                <a href="NGO.html" class="text-light text-decoration-none">
-                  NGOs in Vadodara
-                </a>
-              </li>
-
+            <div class="when mb-2">
+              12 Oct 2026 to 20 Nov 2026 · topic: Corporate Legal Framework
+              and Regulatory Compliance
+            </div>
+            <ul>
               <li>
-                <a href="/" class="text-light text-decoration-none">
-                  Legal Glossary
-                </a>
+                Drafted a proposed Privacy Policy and Terms of Use for C3iHub
+                and its hackathon platform, C3iHub Arena, aligned with the
+                DPDP Act, 2023 and the SPDI Rules, 2011.
+              </li>
+              <li>
+                Prepared research notes, compliance checklists and comparison
+                tables on ROC filings, Labour Codes, the IT Act and the DPDP
+                Act.
+              </li>
+              <li>
+                Reviewed a sample appointment letter and studied MoUs, NDAs
+                and service and consultancy agreements.
+              </li>
+              <li>
+                Researched post-employment confidentiality and in-house legal
+                cell functions. Proposed an AI chatbot and a structured
+                sitemap for the C3iHub website.
               </li>
             </ul>
+            <span class="tag">DPDP Act</span><span class="tag">Privacy policy drafting</span><span
+              class="tag">Contracts</span><span class="tag">Compliance</span>
+          </li>
+          <li>
+            <h3 class="h5 mb-0">Legal Intern, Litigation</h3>
+            <div>Bahrani Associates, Vadodara</div>
+            <div class="when mb-2">19 Sep 2025 to 18 Sep 2026</div>
+            <ul>
+              <li>
+                Drafted legal notices, quashing petitions, written statements
+                and pleadings in summary and commercial suits.
+              </li>
+              <li>
+                Assisted with complaints, plaints and applications across
+                civil, criminal, family, commercial and recovery litigation.
+              </li>
+              <li>
+                Worked on Section 138 Negotiable Instruments Act matters,
+                under supervision.
+              </li>
+              <li>
+                Attended proceedings before the District and Sessions Courts,
+                Consumer Commissions and RERA Tribunals, including mentioning
+                and procedural work under supervision.
+              </li>
+              <li>
+                Did legal research and case-law review, prepared case briefs,
+                and supported client matter management.
+              </li>
+            </ul>
+            <span class="tag">Pleadings</span><span class="tag">Section 138 NI Act</span><span
+              class="tag">Civil</span><span class="tag">Criminal</span><span class="tag">Consumer</span><span
+              class="tag">Legal research</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec bg-light">
+      <div class="container">
+        <h2>Tools I have built</h2>
+        <p class="text-muted" style="max-width: 40em">
+          Rishab-LEX started from small, repeated problems junior advocates,
+          interns and litigants face around court work. Each tool is free.
+        </p>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <a class="tool" href="court-fee-calculator.html"><strong>Court Fee Calculator</strong><span>Work
+                out the court fee for a filing.</span></a>
           </div>
-
-          <!-- Connect -->
-          <div class="col-lg-2 col-md-6">
-            <h6 class="fw-bold text-warning">Connect</h6>
-
-            <div class="d-flex gap-3 fs-4">
-              <a
-                href="https://www.instagram.com/lawgically_incorrect"
-                target="_blank"
-                class="text-light"
-              >
-                <i class="bi bi-instagram"></i>
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/rishab910"
-                target="_blank"
-                class="text-light"
-              >
-                <i class="bi bi-linkedin"></i>
-              </a>
-
-              <a
-                href="https://github.com/RishabKanaujia"
-                target="_blank"
-                class="text-light"
-              >
-                <i class="bi bi-github"></i>
-              </a>
-            </div>
-
-            <p class="small text-secondary mt-3 mb-0">
-              Feedback and suggestions are always welcome.
-            </p>
+          <div class="col-md-4">
+            <a class="tool" href="vadodara-court.html"><strong>Vadodara Court Directory</strong><span>Find
+                courtrooms and court details in Vadodara.</span></a>
+          </div>
+          <div class="col-md-4">
+            <a class="tool" href="police-station-jurisdiction.html"><strong>Police Jurisdiction
+                Finder</strong><span>A directory of NGOs litigants can be pointed to.</span></a>
           </div>
         </div>
+        <p class="mt-3 mb-0">
+          I pitched Rishab-LEX as a startup idea at LEXCELERATE’26, a national
+          legal startup-idea contest at HPNLU Shimla.
+        </p>
+      </div>
+    </section>
 
-        <hr class="border-secondary my-4" />
+    <section class="sec" id="credentials">
+      <div class="container">
+        <h2>Certificates and learning</h2>
+        <div class="chips d-flex flex-wrap gap-2 mb-4" role="group" aria-label="Filter certificates">
+          <button class="btn btn-outline-dark btn-sm on" data-f="all" aria-pressed="true">
+            All
+          </button>
+          <button class="btn btn-outline-dark btn-sm" data-f="intern" aria-pressed="false">
+            Internships
+          </button>
+          <button class="btn btn-outline-dark btn-sm" data-f="comp" aria-pressed="false">
+            Competitions
+          </button>
+          <button class="btn btn-outline-dark btn-sm" data-f="learn" aria-pressed="false">
+            Courses and workshops
+          </button>
+        </div>
+        <div class="row g-3" id="certs"></div>
+      </div>
+    </section>
 
-        <div class="d-md-flex justify-content-between align-items-center small">
-          <div class="text-secondary">
-            Built with ❤️ to make legal information more accessible and
-            practical.
+    <section class="sec bg-light">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-md-6">
+            <h2>Education</h2>
+            <dl class="facts">
+              <dt>LL.B., The Maharaja Sayajirao University of Baroda</dt>
+              <dd>
+                2025 to 2028. Law of Contracts, BNS, Constitutional Law,
+                Family Law.
+              </dd>
+              <dt>
+                B.Sc. Information Technology, DAV College, CSJM University
+              </dt>
+              <dd>
+                2020 to 2023. Computer networks, DBMS, OOP, computer security.
+              </dd>
+            </dl>
           </div>
-
-          <div class="mt-2 mt-md-0">
-            <a href="privacy_policy.html" class="text-decoration-none text-light me-3">
-              Privacy Policy
-            </a>
-
-            <a href="privacy_policy.html" class="text-decoration-none text-light">
-              Disclaimer
-            </a>
+          <div class="col-md-6">
+            <h2>Skills</h2>
+            <dl class="facts">
+              <dt>Legal</dt>
+              <dd>
+                Drafting (notices, plaints, written statements, complaints,
+                applications), legal research, court procedure and filing,
+                Section 138 NI Act, data privacy (DPDP Act, IT Act).
+              </dd>
+              <dt>Research tools</dt>
+              <dd>Indian Kanoon, India Code, MCA Portal, Manupatra.</dd>
+              <dt>Technical</dt>
+              <dd>JavaScript, Node.js, HTML, MySQL, Figma.</dd>
+            </dl>
           </div>
         </div>
       </div>
-    </footer>
+    </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  </body>
+    <section class="sec text-center">
+      <div class="container">
+        <h2>Working on something in legal tech or compliance?</h2>
+        <p class="text-muted">
+          Internships, collaborations and feedback on the tools are all
+          welcome.
+        </p>
+        <a href="contact.html" class="btn btn-dark rounded-pill px-4">Get in touch</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal fade" id="certModal" tabindex="-1" aria-labelledby="certTitle" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="certTitle"></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center">
+          <iframe id="viewer" title="Certificate" hidden></iframe><img id="viewerImg" alt="" hidden />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-dark text-light pt-5 pb-3 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <h5 class="fw-bold text-warning">
+            <i class="bi bi-balance-scale"></i> Rishab-LEX
+          </h5>
+          <p class="small text-light-emphasis">
+            A practical legal resource platform built to help law students,
+            interns, advocates and court visitors through simplified legal
+            resources, court utilities and region-specific information.
+          </p>
+          <small class="text-secondary">© 2026 Rishab-LEX. All Rights Reserved.</small>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h6 class="fw-bold text-warning">Quick Links</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-2">
+              <a href="index.html" class="text-light text-decoration-none">Home</a>
+            </li>
+            <li class="mb-2">
+              <a href="about.html" class="text-light text-decoration-none">About</a>
+            </li>
+            <li class="mb-2">
+              <a href="article/article.html" class="text-light text-decoration-none">Articles</a>
+            </li>
+            <li class="mb-2">
+              <a href="judgment/judgment.html" class="text-light text-decoration-none">Judgments</a>
+            </li>
+            <li class="mb-2">
+              <a href="contact.html" class="text-light text-decoration-none">Contact</a>
+            </li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h6 class="fw-bold text-warning">Resources</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-2">
+              <a href="vadodara-court.html" class="text-light text-decoration-none">Vadodara Court
+                Directory</a>
+            </li>
+            <li class="mb-2">
+              <a href="court-fee-calculator.html" class="text-light text-decoration-none">Court Fee
+                Calculator</a>
+            </li>
+            <li class="mb-2">
+              <a href="NGO.html" class="text-light text-decoration-none">NGOs in Vadodara</a>
+            </li>
+            <li>
+              <a href="/" class="text-light text-decoration-none">Legal Glossary</a>
+            </li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h6 class="fw-bold text-warning">Connect</h6>
+          <div class="d-flex gap-3 fs-4">
+            <a href="https://www.instagram.com/lawgically_incorrect" target="_blank" rel="noopener" class="text-light"
+              aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/rishab910" target="_blank" rel="noopener" class="text-light"
+              aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://github.com/RishabKanaujia" target="_blank" rel="noopener" class="text-light"
+              aria-label="GitHub"><i class="bi bi-github"></i></a>
+          </div>
+          <p class="small text-secondary mt-3 mb-0">
+            Feedback and suggestions are always welcome.
+          </p>
+        </div>
+      </div>
+      <hr class="border-secondary my-4" />
+      <div class="d-md-flex justify-content-between align-items-center small">
+        <div class="text-secondary">
+          Built with ❤️ to make legal information more accessible and
+          practical.
+        </div>
+        <div class="mt-2 mt-md-0">
+          <a href="privacy_policy.html" class="text-decoration-none text-light me-3">Privacy Policy</a><a
+            href="privacy_policy.html" class="text-decoration-none text-light">Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    /* To add a certificate: copy one line, change the text, and put the file in /certificates/.
+         g = intern | comp | learn.  file = PDF or image.  verify = optional public verification link. */
+    var CERTS = [
+      {
+        g: "intern",
+        kind: "Internship",
+        title:
+          "Legal Intern, Corporate (Corporate Legal Framework and Regulatory Compliance)",
+        by: "C3iHub, IIT Kanpur",
+        d: "12 Oct 2026 to 20 Nov 2026",
+        file: "/certificate/c3ihub-internship.pdf",
+      },
+      {
+        g: "intern",
+        kind: "Internship",
+        title: "Legal Intern, Litigation",
+        by: "Bahrani Associates, Vadodara",
+        d: "19 Sep 2025 to 18 Sep 2026",
+        file: "/certificate/bahrani-associates-internship.pdf",
+      },
+      {
+        g: "comp",
+        kind: "Competition",
+        title:
+          "LEXCELERATE’26, National Legal Startup-Idea Pitching Contest (participant, pitched Rishab-LEX)",
+        by: "Legal Innovation and Incubation Cell, HPNLU Shimla",
+        d: "30 Sep 2026",
+        file: "/certificate/lexcelerate-2026-hpnlu.png",
+      },
+      {
+        g: "learn",
+        kind: "Course",
+        title: "DPDP Act 2023 Compliance",
+        by: "Verbatra",
+        d: "25 Nov 2026",
+        file: "/certificate/verbatra-dpdp-compliance.pdf",
+        verify:
+          "https://verbatra.com/course-verify.html?id=VBT-2026-DC-BEWAZK",
+      },
+      {
+        g: "learn",
+        kind: "Workshop",
+        title:
+          "Drafting of Contract, led by Avadhoot V. Sumant, Advocate, Gujarat High Court",
+        by: "Faculty of Law, MSU Baroda",
+        d: "12 Aug 2026",
+        file: "/certificate/drafting-of-contract-msu.pdf",
+      },
+    ];
+    (function () {
+      var box = document.getElementById("certs");
+      function mk(t, c, x) {
+        var e = document.createElement(t);
+        if (c) e.className = c;
+        if (x != null) e.textContent = x;
+        return e;
+      }
+      CERTS.forEach(function (c) {
+        var col = mk("div", "col-md-6 col-lg-4"),
+          card = mk("article", "cert");
+        card.dataset.g = c.g;
+        col.dataset.g = c.g;
+        card.append(
+          mk("span", "kind", c.kind),
+          mk("h3", "", c.title),
+          mk("div", "by", c.by),
+          mk("div", "d", c.d),
+        );
+        var a = mk("div", "acts"),
+          v = mk("button", "btn btn-sm btn-dark", "View certificate");
+        v.type = "button";
+        v.dataset.bsToggle = "modal";
+        v.dataset.bsTarget = "#certModal";
+        v.dataset.file = c.file;
+        v.dataset.title = c.title;
+        a.append(v);
+        if (c.verify) {
+          var l = mk("a", "btn btn-sm btn-outline-success", "Verify online");
+          l.href = c.verify;
+          l.target = "_blank";
+          l.rel = "noopener";
+          a.append(l);
+        }
+        card.append(a);
+        col.append(card);
+        box.append(col);
+      });
+      document.querySelectorAll(".chips .btn").forEach(function (b) {
+        b.onclick = function () {
+          document.querySelectorAll(".chips .btn").forEach(function (x) {
+            x.classList.remove("on");
+            x.setAttribute("aria-pressed", "false");
+          });
+          b.classList.add("on");
+          b.setAttribute("aria-pressed", "true");
+          box.querySelectorAll("[data-g]").forEach(function (c) {
+            c.hidden = !(
+              b.dataset.f === "all" || c.dataset.g === b.dataset.f
+            );
+          });
+        };
+      });
+      var m = document.getElementById("certModal"),
+        f = document.getElementById("viewer"),
+        im = document.getElementById("viewerImg");
+      m.addEventListener("show.bs.modal", function (e) {
+        var s = e.relatedTarget.dataset.file;
+        document.getElementById("certTitle").textContent =
+          e.relatedTarget.dataset.title;
+        var pdf = /\.pdf$/i.test(s);
+        f.hidden = !pdf;
+        im.hidden = pdf;
+        if (pdf) f.src = s;
+        else {
+          im.src = s;
+          im.alt = e.relatedTarget.dataset.title;
+        }
+      });
+      m.addEventListener("hidden.bs.modal", function () {
+        f.removeAttribute("src");
+        im.removeAttribute("src");
+      });
+    })();
+  </script>
+</body>
+
 </html>
